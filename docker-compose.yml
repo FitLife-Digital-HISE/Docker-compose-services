@@ -1,0 +1,70 @@
+services:
+  userservice-container:
+    image: hangold0078/userservice-image:5.0.1
+    container_name: userservice-container
+    hostname: userservice-container
+    environment:
+      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
+      - MongoDb__DatabaseName=UserDB
+    restart: always
+    ports:
+      - "5001:8080"
+    networks:
+      - fit-net
+
+  authservice-container:
+    image: emiliepoulsen/auth-service-image:1.0.0
+    container_name: authservice-container
+    hostname: authservice-container
+    restart: always
+    depends_on:
+      - userservice-container
+    environment:
+      - BaseUrlUser=http://userservice-container:8080
+    ports:
+      - "5004:8080"
+    networks:
+      - fit-net
+  
+  trainingservice-container:
+    image: hangold0078/userservice-image:5.0.1
+    container_name: trainingservice-container
+    hostname: trainingservice-container
+    environment:
+      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
+      - MongoDb__DatabaseName=UserDB
+    restart: always
+    ports:
+      - "5001:8080"
+    networks:
+      - fit-net
+  
+  classservice-container:
+    image: hangold0078/userservice-image:5.0.1
+    container_name: classservice-container
+    hostname: classservice-container
+    environment:
+      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
+      - MongoDb__DatabaseName=UserDB
+    restart: always
+    ports:
+      - "5001:8080"
+    networks:
+      - fit-net  
+  
+  nginx:
+    image: nginx:latest
+    container_name: fitGateway
+    restart: always
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - userservice-container
+    ports:
+      - "4000:4000"
+    networks:
+      - fit-net
+
+networks:
+  fit-net:
+    external: true
