@@ -1,6 +1,6 @@
 services:
   userservice-container:
-    image: hangold0078/userservice-image:5.0.1
+    image: ${DOCKER_USER}/user-service:latest
     container_name: userservice-container
     hostname: userservice-container
     environment:
@@ -13,7 +13,7 @@ services:
       - fit-net
 
   authservice-container:
-    image: emiliepoulsen/auth-service-image:1.0.0
+    image: ${DOCKER_USER}/auth-service:latest
     container_name: authservice-container
     hostname: authservice-container
     restart: always
@@ -27,39 +27,42 @@ services:
       - fit-net
   
   trainingservice-container:
-    image: hangold0078/userservice-image:5.0.1
+    image: ${DOCKER_USER}/training-service:latest
     container_name: trainingservice-container
     hostname: trainingservice-container
     environment:
       - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
-      - MongoDb__DatabaseName=UserDB
+      - MongoDb__DatabaseName=TrainingDB
     restart: always
     ports:
-      - "5001:8080"
+      - "5002:8080"
     networks:
       - fit-net
   
   classservice-container:
-    image: hangold0078/userservice-image:5.0.1
+    image: ${DOCKER_USER}/class-service:latest
     container_name: classservice-container
     hostname: classservice-container
     environment:
       - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
-      - MongoDb__DatabaseName=UserDB
+      - MongoDb__DatabaseName=ClassDB
     restart: always
     ports:
-      - "5001:8080"
+      - "5003:8080"
     networks:
-      - fit-net  
+      - fit-net
   
   nginx:
     image: nginx:latest
     container_name: fitGateway
     restart: always
     volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
       - userservice-container
+      - authservice-container
+      - trainingservice-container
+      - classservice-container
     ports:
       - "4000:4000"
     networks:
