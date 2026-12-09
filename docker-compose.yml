@@ -4,7 +4,7 @@ services:
     container_name: userservice-container
     hostname: userservice-container
     environment:
-      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27018/?authSource=admin
+      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
       - MongoDb__DatabaseName=UserDB
     restart: always
     ports:
