@@ -20,7 +20,7 @@ services:
     depends_on:
       - userservice-container
     environment:
-      - BaseUrlUser=http://userservice-container:8080
+      - UserService__BaseUrl=http://userservice-container:8080
     ports:
       - "5001:8080"
     networks:
