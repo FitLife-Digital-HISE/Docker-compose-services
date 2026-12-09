@@ -6,6 +6,10 @@ services:
     environment:
       - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
       - MongoDb__DatabaseName=UserDB
+      - RabbitMQ__HostName=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__UserName=fitlife
+      - RabbitMQ__Password=fitlife123
     restart: always
     ports:
       - "5002:8080"
@@ -31,8 +35,12 @@ services:
     container_name: trainingservice-container
     hostname: trainingservice-container
     environment:
-      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27018/?authSource=admin
+      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
       - MongoDb__DatabaseName=TrainingDB
+      - RabbitMQ__HostName=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__UserName=fitlife
+      - RabbitMQ__Password=fitlife123
     restart: always
     ports:
       - "5004:8080"
@@ -44,8 +52,12 @@ services:
     container_name: classservice-container
     hostname: classservice-container
     environment:
-      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27018/?authSource=admin
+      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
       - MongoDb__DatabaseName=ClassDB
+      - RabbitMQ__HostName=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__UserName=fitlife
+      - RabbitMQ__Password=fitlife123
     restart: always
     ports:
       - "5003:8080"
