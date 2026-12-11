@@ -4,8 +4,12 @@ services:
     container_name: userservice-container
     hostname: userservice-container
     environment:
-      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27018/?authSource=admin
       - MongoDb__DatabaseName=UserDB
+      - VAULT_ADDRESS=https://vault:8200
+      - VAULT_USERNAME=${VAULT_USERNAME}
+      - VAULT_PASSWORD=${VAULT_PASSWORD}
+      - RabbitMQ__HostName=rabbitmq
+      - RabbitMQ__Port=5672
     restart: always
     ports:
       - "5002:8080"
@@ -20,7 +24,7 @@ services:
     depends_on:
       - userservice-container
     environment:
-      - BaseUrlUser=http://userservice-container:8080
+      - UserService__BaseUrl=http://userservice-container:8080
     ports:
       - "5001:8080"
     networks:
@@ -31,8 +35,13 @@ services:
     container_name: trainingservice-container
     hostname: trainingservice-container
     environment:
-      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27018/?authSource=admin
       - MongoDb__DatabaseName=TrainingDB
+      - UserService__BaseUrl=http://userservice-container:8080
+      - VAULT_ADDRESS=https://vault:8200
+      - VAULT_USERNAME=${VAULT_USERNAME}
+      - VAULT_PASSWORD=${VAULT_PASSWORD}
+      - RabbitMQ__HostName=rabbitmq
+      - RabbitMQ__Port=5672
     restart: always
     ports:
       - "5004:8080"
@@ -44,8 +53,13 @@ services:
     container_name: classservice-container
     hostname: classservice-container
     environment:
-      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27018/?authSource=admin
       - MongoDb__DatabaseName=ClassDB
+      - UserService__BaseUrl=http://userservice-container:8080
+      - VAULT_ADDRESS=https://vault:8200
+      - VAULT_USERNAME=${VAULT_USERNAME}
+      - VAULT_PASSWORD=${VAULT_PASSWORD}
+      - RabbitMQ__HostName=rabbitmq
+      - RabbitMQ__Port=5672
     restart: always
     ports:
       - "5003:8080"
