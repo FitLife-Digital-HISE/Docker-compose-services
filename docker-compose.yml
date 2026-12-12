@@ -3,13 +3,14 @@ services:
     image: ${DOCKER_USER}/user-service:latest
     container_name: userservice-container
     hostname: userservice-container
+    platform: linux/amd64
     environment:
-      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
+      - VAULT_ADDRESS=${VAULT_ADDRESS}
+      - VAULT_USERNAME=${VAULT_USERNAME}
+      - VAULT_PASSWORD=${VAULT_PASSWORD}
       - MongoDb__DatabaseName=UserDB
       - RabbitMQ__HostName=rabbitmq
       - RabbitMQ__Port=5672
-      - RabbitMQ__UserName=fitlife
-      - RabbitMQ__Password=fitlife
     restart: always
     ports:
       - "5002:8080"
@@ -24,6 +25,9 @@ services:
     depends_on:
       - userservice-container
     environment:
+      - VAULT_ADDRESS=${VAULT_ADDRESS}
+      - VAULT_USERNAME=${VAULT_USERNAME}
+      - VAULT_PASSWORD=${VAULT_PASSWORD}
       - UserService__BaseUrl=http://userservice-container:8080
     ports:
       - "5001:8080"
@@ -35,12 +39,13 @@ services:
     container_name: trainingservice-container
     hostname: trainingservice-container
     environment:
-      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
+      - VAULT_ADDRESS=${VAULT_ADDRESS}
+      - VAULT_USERNAME=${VAULT_USERNAME}
+      - VAULT_PASSWORD=${VAULT_PASSWORD}
       - MongoDb__DatabaseName=TrainingDB
       - RabbitMQ__HostName=rabbitmq
       - RabbitMQ__Port=5672
-      - RabbitMQ__UserName=fitlife
-      - RabbitMQ__Password=fitlife
+      - UserService__BaseUrl=http://userservice-container:8080
     restart: always
     ports:
       - "5004:8080"
@@ -51,19 +56,30 @@ services:
     image: ${DOCKER_USER}/class-service:latest
     container_name: classservice-container
     hostname: classservice-container
+    platform: linux/amd64
     environment:
-      - MongoDb__ConnectionString=mongodb://admin:secret123@mongodb:27017/?authSource=admin
+      - VAULT_ADDRESS=${VAULT_ADDRESS}
+      - VAULT_USERNAME=${VAULT_USERNAME}
+      - VAULT_PASSWORD=${VAULT_PASSWORD}
       - MongoDb__DatabaseName=ClassDB
       - RabbitMQ__HostName=rabbitmq
       - RabbitMQ__Port=5672
-      - RabbitMQ__UserName=fitlife
-      - RabbitMQ__Password=fitlife
+      - UserService__BaseUrl=http://userservice-container:8080
     restart: always
     ports:
       - "5003:8080"
     networks:
       - fit-net
-  
+    
+  frontend-container:
+    image: ${DOCKER_USER}/frontend:latest
+    container_name: frontend-container
+    hostname: frontend-container
+    restart: always
+    networks:
+      - fit-net
+    platform: linux/amd64
+    
   nginx:
     image: nginx:latest
     container_name: fitGateway
