@@ -24,7 +24,7 @@ services:
     depends_on:
       - userservice-container
     environment:
-      - UserService__BaseUrl=http://userservice-container:8080
+      - UserService__BaseUrl=http://userservice-container:8080/api/
     ports:
       - "5001:8080"
     networks:
@@ -36,7 +36,7 @@ services:
     hostname: trainingservice-container
     environment:
       - MongoDb__DatabaseName=TrainingDB
-      - UserService__BaseUrl=http://userservice-container:8080
+      - UserService__BaseUrl=http://userservice-container:8080/api/
       - VAULT_ADDRESS=https://vault:8200
       - VAULT_USERNAME=${VAULT_USERNAME}
       - VAULT_PASSWORD=${VAULT_PASSWORD}
@@ -54,7 +54,7 @@ services:
     hostname: classservice-container
     environment:
       - MongoDb__DatabaseName=ClassDB
-      - UserService__BaseUrl=http://userservice-container:8080
+      - UserService__BaseUrl=http://userservice-container:8080/api/
       - VAULT_ADDRESS=https://vault:8200
       - VAULT_USERNAME=${VAULT_USERNAME}
       - VAULT_PASSWORD=${VAULT_PASSWORD}
