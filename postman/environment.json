@@ -1,0 +1,113 @@
+{
+	"id": "9695cbd7-1410-4064-9e7b-381abc7dd437",
+	"name": "FitLife-local-env",
+	"values": [
+		{
+			"key": "BaseUrlUser",
+			"value": "http://localhost:5002/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "BaseUrlTraining",
+			"value": "http://localhost:5004/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "BaseUrlAuth",
+			"value": "http://localhost:5001/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "BaseUrlClass",
+			"value": "http://localhost:5003/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "memberId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "coachId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "PersonalTrainingId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "trainingSessionId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "trainingData",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "classId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "classBookingId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "memberEmail",
+			"value": "member@test.dk",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "memberPassword",
+			"value": "Test1234!",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "JWT",
+			"type": "default",
+			"enabled": true,
+			"secret": true,
+			"value": ""
+		},
+		{
+			"key": "AdminEmail",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "AdminPassword",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "AdminId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"color": 180,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-12-14T19:54:15.128Z",
+	"_postman_exported_using": "Postman/12.41.0"
+}

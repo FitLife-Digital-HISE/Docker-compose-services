@@ -1,0 +1,28 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: secret123
+    networks:
+      - fit-net
+
+  rabbitmq:
+    image: rabbitmq:management
+    container_name: rabbitmq
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: fitlife
+      RABBITMQ_DEFAULT_PASS: fitlife
+    networks:
+      - fit-net
+
+  vault:
+    image: hashicorp/vault:1.20
+    container_name: vault
+    cap_add:
+      - IPC_LOCK
+    entrypoint: sh -c "mkdir -p /tmp/vault-tls && vault server -dev -dev-root-token-id=root -dev-listen-address=0.0.0.0:8200 -dev-tls -dev-tls-cert-dir=/tmp/vault-tls -dev-tls-san=vault"
+    networks:
+      - fit-net

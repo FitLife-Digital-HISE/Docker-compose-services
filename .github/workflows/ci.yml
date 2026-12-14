@@ -1,0 +1,46 @@
+name: API Integration Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      VAULT_USERNAME: fitlife
+      VAULT_PASSWORD: ci-test-password
+      VAULT_CERT_PATH: ./ci/vault-tls/vault-ca.pem
+
+    steps:
+      # 1. Hent koden
+      - uses: actions/checkout@v4
+
+      # 2. Installer Node.js og Newman
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Newman
+        run: npm install -g newman
+
+      # 3. Start MongoDB, RabbitMQ, Vault og vores 4 services
+      - name: Start test environment
+        run: bash ci/start-test-env.sh
+
+      # 4. Kør Postman-testene
+      - name: Run Newman tests
+        run: newman run postman/collection.json --environment postman/environment.json
+
+      # Vis logs hvis noget fejler
+      - name: Show logs
+        if: failure()
+        run: docker compose -f docker-compose.yml -f ci/docker-compose.ci.yml logs
+
+      # Stop alt igen
+      - name: Stop test environment
+        if: always()
+        run: docker compose -f docker-compose.yml -f ci/docker-compose.ci.yml down -v

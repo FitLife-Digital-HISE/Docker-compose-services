@@ -1,0 +1,2951 @@
+{
+	"info": {
+		"_postman_id": "4169f052-11ec-4774-a16f-22db7adeadba",
+		"name": "FitLife-4.Eksamen",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49425781",
+		"_collection_link": "https://go.postman.co/collection/49425781-4169f052-11ec-4774-a16f-22db7adeadba?source=collection_link"
+	},
+	"item": [
+		{
+			"name": "Post",
+			"item": [
+				{
+					"name": "UserA Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.test(\"Id er gemt\", () => pm.expect(jsonData.id).to.be.above(0));",
+									"",
+									"pm.environment.set(\"AdminId\", jsonData.id);",
+									""
+								]
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"const email = `Admin-${Date.now()}@test.dk`;",
+									"pm.environment.set(\"AdminEmail\", email);",
+									"pm.environment.set(\"AdminPassword\", \"Test1234!\");"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Test member\",\r\n    \"email\": \"{{AdminEmail}}\",\r\n    \"telephone\": \"87654321\",\r\n    \"passwordHash\": \"{{AdminPassword}}\",\r\n    \"role\": \"Admin\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlUser}}/user",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UserM Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.test(\"Id er gemt\", () => pm.expect(jsonData.id).to.be.above(0));",
+									"",
+									"pm.environment.set(\"memberId\", jsonData.id);",
+									""
+								]
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Test member\",\r\n    \"email\": \"{{memberEmail}}\",\r\n    \"telephone\": \"87654321\",\r\n    \"passwordHash\": \"{{memberPassword}}\",\r\n    \"role\": \"Member\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlUser}}/user",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UserC Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.test(\"Id er gemt\", () => pm.expect(jsonData.id).to.be.above(0));",
+									"",
+									"pm.environment.set(\"coachId\", jsonData.id);",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{json_web_token_1avz}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Test coach\",\r\n    \"email\": \"coach@{{$timestamp}}.dk\",\r\n    \"telephone\": \"87654321\",\r\n    \"passwordHash\": \"Test1234!\",\r\n    \"role\": \"coach\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlUser}}/user",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Login lykkedes\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.expect(jsonData.token).to.exist;",
+									"pm.environment.set(\"JWT\", jsonData.token);"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"{{AdminEmail}}\",\r\n  \"password\": \"{{AdminPassword}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlAuth}}/auth/login",
+							"host": [
+								"{{BaseUrlAuth}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PT Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.test(\"Id er gemt\", () => pm.expect(jsonData.id).to.be.above(0));",
+									"",
+									"pm.environment.set(\"PersonalTrainingId\", jsonData.id);",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\": \"Pending\",\r\n    \"memberId\": {{memberId}},\r\n    \"coachId\": {{coachId}},\r\n    \"daysPerWeek\": 3,\r\n    \"start\": \"2026-12-09\",\r\n    \"end\": \"2027-03-09\",\r\n    \"location\": \"FitLife Aarhus\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlTraining}}/personaltraining",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"personaltraining"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TS Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.test(\"Id er gemt\", () => pm.expect(jsonData.id).to.be.above(0));",
+									"",
+									"pm.environment.set(\"trainingSessionId\", jsonData.id);",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"personalTrainingId\": {{PersonalTrainingId}},\r\n    \"title\": \"yoga\",\r\n    \"description\": \"Træning med fokus på squat, lunges og benpres.\",\r\n    \"start\": \"2026-12-09T10:00:00\",\r\n    \"end\": \"2026-12-09T11:00:00\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingsession",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingsession"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TD Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.test(\"Id er gemt\", () => pm.expect(jsonData.id).to.be.above(0));",
+									"",
+									"pm.environment.set(\"trainingData\", jsonData.id);",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"TrainingSessionId\": {{trainingSessionId}},\r\n    \"averagePulse\": 135.5,\r\n    \"weight\": 65.5,\r\n    \"timeOfDay\": \"2026-12-09T10:30:00\",\r\n    \"distance\": 5.2,\r\n    \"exerciseType\": \"Running\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingdata",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingdata"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.test(\"Id er gemt\", () => pm.expect(jsonData.id).to.be.above(0));",
+									"",
+									"pm.environment.set(\"classId\", jsonData.id);"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Styrketræning\",\r\n  \"description\": \"Holdtræning med fokus på hele kroppen.\",\r\n  \"capacity\": 15,\r\n  \"participants\": 8,\r\n  \"start\": \"2026-12-11T14:00:00\",\r\n  \"end\": \"2026-12-11T15:00:00\",\r\n  \"category\": \"Styrketræning\",\r\n  \"location\": \"FitLife Aarhus\",\r\n  \"studio\": \"Studio 2\",\r\n  \"coachId\": {{coachId}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlClass}}/class",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"class"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CB Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"pm.test(\"Id er gemt\", () => pm.expect(jsonData.id).to.be.above(0));",
+									"",
+									"pm.environment.set(\"classBookingId\", jsonData.id);"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"status\": \"Cancelled\",\r\n  \"classId\": {{classId}},\r\n  \"memberId\": {{memberId}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlClass}}/classbooking",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"classbooking"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Get",
+			"item": [
+				{
+					"name": "PTVersion",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"pm.test(\"Svartid er under 500 ms\", () => {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/personaltraining/version",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"personaltraining",
+								"version"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PTGetAll",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Svaret er en liste\", () => pm.expect(jsonData).to.be.an(\"array\"));",
+									"",
+									"pm.test(\"Listen indeholder den oprettede session\", () => {",
+									"    const id = Number(pm.environment.get(\"PersonalTrainingId\"));",
+									"    pm.expect(jsonData.some(t => t.id === id)).to.be.true;",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/personaltraining",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"personaltraining"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PTGetById",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Id matcher det oprettede\", () => {",
+									"    pm.expect(jsonData.id).to.eql(Number(pm.environment.get(\"PersonalTrainingId\")));",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/personaltraining/{{PersonalTrainingId}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"personaltraining",
+								"{{PersonalTrainingId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TS Version",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"pm.test(\"Svartid er under 500 ms\", () => {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingsession/version",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingsession",
+								"version"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TS GetAll",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Svaret er en liste\", () => pm.expect(jsonData).to.be.an(\"array\"));",
+									"",
+									"pm.test(\"Listen indeholder den oprettede session\", () => {",
+									"    const id = Number(pm.environment.get(\"trainingSessionId\"));",
+									"    pm.expect(jsonData.some(t => t.id === id)).to.be.true;",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingsession",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingsession"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TS GetById",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Id matcher det oprettede\", () => {",
+									"    pm.expect(jsonData.id).to.eql(Number(pm.environment.get(\"trainingSessionId\")));",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingsession/{{trainingSessionId}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingsession",
+								"{{trainingSessionId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TD Version",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"pm.test(\"Svartid er under 500 ms\", () => {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingdata/version",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingdata",
+								"version"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TD GetAll",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Svaret er en liste\", () => pm.expect(jsonData).to.be.an(\"array\"));",
+									"",
+									"pm.test(\"Listen indeholder den oprettede session\", () => {",
+									"    const id = Number(pm.environment.get(\"trainingData\"));",
+									"    pm.expect(jsonData.some(t => t.id === id)).to.be.true;",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingdata",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingdata"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TD GetById",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Id matcher det oprettede\", () => {",
+									"    pm.expect(jsonData.id).to.eql(Number(pm.environment.get(\"trainingData\")));",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingdata/{{trainingData}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingdata",
+								"{{trainingData}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CB Version",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"pm.test(\"Svartid er under 500 ms\", () => {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlClass}}/classbooking/version",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"classbooking",
+								"version"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CB GetAll",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"pm.test(\"Svartid er under 500 ms\", () => {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});",
+									"",
+									"pm.test(\"Svaret er et array\", () => {",
+									"    pm.expect(pm.response.json()).to.be.an(\"array\");",
+									"});",
+									"",
+									"pm.test(\"Hvert element har et id\", () => {",
+									"    pm.response.json().forEach(item => {",
+									"        pm.expect(item).to.have.property(\"id\").that.is.a(\"number\");",
+									"    });",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlClass}}/classbooking",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"classbooking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CB GetById",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Id matcher det oprettede\", () => {",
+									"    pm.expect(jsonData.id).to.eql(Number(pm.environment.get(\"classBookingId\")));",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlClass}}/classbooking/{{classBookingId}}",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"classbooking",
+								"{{classBookingId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User GetVersion",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"pm.test(\"Svartid er under 500 ms\", () => {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlUser}}/user/version",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user",
+								"version"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User GetById",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Id matcher det oprettede\", () => {",
+									"    pm.expect(jsonData.id).to.eql(Number(pm.environment.get(\"memberId\")));",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlUser}}/user/{{memberId}}",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user",
+								"{{memberId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User GetAll",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Svaret er en liste\", () => pm.expect(jsonData).to.be.an(\"array\"));",
+									"",
+									"pm.test(\"Listen indeholder den oprettede session\", () => {",
+									"    const id = Number(pm.environment.get(\"memberId\"));",
+									"    pm.expect(jsonData.some(t => t.id === id)).to.be.true;",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlUser}}/user",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C Version",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"pm.test(\"Svartid er under 500 ms\", () => {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlClass}}/class/version",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"class",
+								"version"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C GetAll",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+									"",
+									"const jsonData = pm.response.json();",
+									"",
+									"pm.test(\"Svaret er en liste\", () => pm.expect(jsonData).to.be.an(\"array\"));",
+									"",
+									"pm.test(\"Listen indeholder den oprettede session\", () => {",
+									"    const id = Number(pm.environment.get(\"classId\"));",
+									"    pm.expect(jsonData.some(t => t.id === id)).to.be.true;",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlClass}}/class",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"class"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Auth Version",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"name\": \"Updated Test User\",\r\n    \"email\": \"updated@example.com\",\r\n    \"telephone\": \"87654321\",\r\n    \"role\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlAuth}}/auth/version",
+							"host": [
+								"{{BaseUrlAuth}}"
+							],
+							"path": [
+								"auth",
+								"version"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Update",
+			"item": [
+				{
+					"name": "TD Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 ok\", () => pm.response.to.have.status(200));",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"TrainingSessionId\": {{trainingSessionId}},\r\n    \"averagePulse\": 135.5,\r\n    \"weight\": 65.5,\r\n    \"timeOfDay\": \"2026-12-09T10:30:00\",\r\n    \"distance\": 5.2,\r\n    \"exerciseType\": \"Running\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingdata/{{trainingData}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingdata",
+								"{{trainingData}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TS Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"personalTrainingId\": {{PersonalTrainingId}},\r\n    \"title\": \"Opdateret styrketræning\",\r\n    \"description\": \"Fokus på ben og overkrop\",\r\n    \"start\": \"2026-12-09T10:00:00\",\r\n    \"end\": \"2026-12-09T11:00:00\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingsession/{{trainingSessionId}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingsession",
+								"{{trainingSessionId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PTUpdate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\": \"Accepted\",\r\n    \"memberId\": {{memberId}},\r\n    \"coachId\": {{coachId}},\r\n    \"daysPerWeek\": 3,\r\n    \"start\": \"2026-12-09\",\r\n    \"end\": \"2027-03-09\",\r\n    \"location\": \"FitLife Svenborg 2\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlTraining}}/personaltraining/{{PersonalTrainingId}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"personaltraining",
+								"{{PersonalTrainingId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CB Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 No Content\", () => pm.response.to.have.status(200));",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"status\": \"Cancelled\",\r\n  \"classId\": {{classId}},\r\n  \"memberId\": {{memberId}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlClass}}/classbooking/{{classBookingId}}",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"classbooking",
+								"{{classBookingId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status code is 200\", () => {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": {{memberId}},\r\n  \"name\": \"Opdateret Member\",\r\n  \"email\": \"member-{{$timestamp}}@test.dk\",\r\n  \"telephone\": \"87654321\",\r\n  \"role\": \"Member\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlUser}}/user/{{memberId}}",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user",
+								"{{memberId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 No Content\", () => pm.response.to.have.status(200));",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Opdateret Styrketræning\",\r\n  \"description\": \"Holdtræning med fokus på hele kroppen.\",\r\n  \"capacity\": 15,\r\n  \"participants\": 8,\r\n  \"start\": \"2026-12-11T14:00:00\",\r\n  \"end\": \"2026-12-11T15:00:00\",\r\n  \"category\": \"Styrketræning\",\r\n  \"location\": \"FitLife Aarhus\",\r\n  \"studio\": \"Studio 2\",\r\n  \"coachId\": {{coachId}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlClass}}/class/{{classId}}",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"class",
+								"{{classId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Delete",
+			"item": [
+				{
+					"name": "TD Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 eller 204\", () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingdata/{{trainingData}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingdata",
+								"{{trainingData}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TS Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 eller 204\", () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});",
+									""
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingsession/{{trainingSessionId}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingsession",
+								"{{trainingSessionId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PTDelete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 eller 204\", () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/personaltraining/{{PersonalTrainingId}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"personaltraining",
+								"{{PersonalTrainingId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CB Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 eller 204\", () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlClass}}/classbooking/{{classBookingId}}",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"classbooking",
+								"{{classBookingId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Member Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 eller 204\", () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlUser}}/user/{{memberId}}",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user",
+								"{{memberId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User coach Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 eller 204\", () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlUser}}/user/{{coachId}}",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user",
+								"{{coachId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Admin Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 eller 204\", () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlUser}}/user/{{AdminId}}",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user",
+								"{{AdminId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 200 eller 204\", () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+									"});"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlClass}}/class/{{classId}}",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"class",
+								"{{classId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Get To Confirm Delete",
+			"item": [
+				{
+					"name": "PT GetById Confirm Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/personaltraining/{{PersonalTrainingId}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"personaltraining",
+								"{{PersonalTrainingId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TS GetById Confirm Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingsession/{{trainingSessionId}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingsession",
+								"{{trainingSessionId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TD Get Confirm Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlTraining}}/trainingdata/{{trainingData}}",
+							"host": [
+								"{{BaseUrlTraining}}"
+							],
+							"path": [
+								"trainingdata",
+								"{{trainingData}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CB Get Confirm Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlClass}}/classbooking/{{classBookingId}}",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"classbooking",
+								"{{classBookingId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "C Get Confirm Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlClass}}/class/{{classId}}",
+							"host": [
+								"{{BaseUrlClass}}"
+							],
+							"path": [
+								"class",
+								"{{classId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User GetById confirm delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Status er 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{JWT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrlUser}}/user/{{memberId}}",
+							"host": [
+								"{{BaseUrlUser}}"
+							],
+							"path": [
+								"user",
+								"{{memberId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Scenarios",
+			"item": [
+				{
+					"name": "1 - Opret member og coach → personal training → coach accepterer",
+					"item": [
+						{
+							"name": "Opret member",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.environment.set(\"s1MemberEmail\", \"member-\" + Date.now() + \"@scenarie.dk\");"
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s1MemberId\", pm.response.json().id);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlUser}}/user",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Scenarie Member\",\n  \"email\": \"{{s1MemberEmail}}\",\n  \"telephone\": \"12345678\",\n  \"passwordHash\": \"Test1234!\",\n  \"role\": \"Member\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Opret coach",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.environment.set(\"s1CoachEmail\", \"coach-\" + Date.now() + \"@scenarie.dk\");"
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s1CoachId\", pm.response.json().id);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlUser}}/user",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Scenarie Coach\",\n  \"email\": \"{{s1CoachEmail}}\",\n  \"telephone\": \"12345678\",\n  \"passwordHash\": \"Test1234!\",\n  \"role\": \"Coach\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Login som member",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Login lykkedes\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s1MemberToken\", pm.response.json().token);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlAuth}}/auth/login",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"{{s1MemberEmail}}\",\n  \"password\": \"Test1234!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Login som coach",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Login lykkedes\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s1CoachToken\", pm.response.json().token);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlAuth}}/auth/login",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"{{s1CoachEmail}}\",\n  \"password\": \"Test1234!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Member opretter personal training",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+											"const pt = pm.response.json();",
+											"pm.test(\"Status er Pending\", () => pm.expect(pt.status).to.eql(\"Pending\"));",
+											"pm.environment.set(\"s1PersonalTrainingId\", pt.id);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlTraining}}/personaltraining",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s1MemberToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"status\": \"Pending\",\n  \"memberId\": {{s1MemberId}},\n  \"coachId\": {{s1CoachId}},\n  \"daysPerWeek\": 3,\n  \"start\": \"2026-12-09\",\n  \"end\": \"2027-03-09\",\n  \"location\": \"FitLife Aarhus\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Coach accepterer personal training",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlTraining}}/personaltraining/{{s1PersonalTrainingId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s1CoachToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"status\": \"Accepted\",\n  \"daysPerWeek\": 3,\n  \"location\": \"FitLife Aarhus\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Member henter personal training",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+											"pm.test(\"Status er Accepted\", () => pm.expect(pm.response.json().status).to.eql(\"Accepted\"));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": "{{BaseUrlTraining}}/personaltraining/{{s1PersonalTrainingId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s1MemberToken}}",
+											"type": "string"
+										}
+									]
+								}
+							}
+						},
+						{
+							"name": "Slet member",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": "{{BaseUrlUser}}/user/{{s1MemberId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s1MemberToken}}",
+											"type": "string"
+										}
+									]
+								}
+							}
+						},
+						{
+							"name": "Slet coach",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": "{{BaseUrlUser}}/user/{{s1CoachId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s1CoachToken}}",
+											"type": "string"
+										}
+									]
+								}
+							}
+						},
+						{
+							"name": "Personal training er slettet via RabbitMQ",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"setTimeout(() => {}, 1000);"
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 404\", () => pm.response.to.have.status(404));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": "{{BaseUrlTraining}}/personaltraining/{{s1PersonalTrainingId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s1CoachToken}}",
+											"type": "string"
+										}
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "2 - Personal training med coach der ikke findes",
+					"item": [
+						{
+							"name": "Opret member",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.environment.set(\"s2MemberEmail\", \"member-\" + Date.now() + \"@scenarie.dk\");"
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s2MemberId\", pm.response.json().id);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlUser}}/user",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Scenarie Member\",\n  \"email\": \"{{s2MemberEmail}}\",\n  \"telephone\": \"12345678\",\n  \"passwordHash\": \"Test1234!\",\n  \"role\": \"Member\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Login som member",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Login lykkedes\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s2MemberToken\", pm.response.json().token);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlAuth}}/auth/login",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"{{s2MemberEmail}}\",\n  \"password\": \"Test1234!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Opret personal training med ukendt coach",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 404\", () => pm.response.to.have.status(404));",
+											"pm.test(\"Besked er Coach does not exist\", () => pm.expect(pm.response.text()).to.include(\"Coach does not exist\"));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlTraining}}/personaltraining",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s2MemberToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"status\": \"Pending\",\n  \"memberId\": {{s2MemberId}},\n  \"coachId\": 999999,\n  \"daysPerWeek\": 3,\n  \"start\": \"2026-12-09\",\n  \"end\": \"2027-03-09\",\n  \"location\": \"FitLife Aarhus\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Slet member",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": "{{BaseUrlUser}}/user/{{s2MemberId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s2MemberToken}}",
+											"type": "string"
+										}
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "3 - Personal training hvor coach er et medlem",
+					"item": [
+						{
+							"name": "Opret member",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.environment.set(\"s3MemberEmail\", \"member-\" + Date.now() + \"@scenarie.dk\");"
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s3MemberId\", pm.response.json().id);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlUser}}/user",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Scenarie Member\",\n  \"email\": \"{{s3MemberEmail}}\",\n  \"telephone\": \"12345678\",\n  \"passwordHash\": \"Test1234!\",\n  \"role\": \"Member\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Login som member",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Login lykkedes\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s3MemberToken\", pm.response.json().token);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlAuth}}/auth/login",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"{{s3MemberEmail}}\",\n  \"password\": \"Test1234!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Opret personal training med member som coach",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 400\", () => pm.response.to.have.status(400));",
+											"pm.test(\"Besked er User is not a coach\", () => pm.expect(pm.response.text()).to.include(\"User is not a coach\"));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlTraining}}/personaltraining",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s3MemberToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"status\": \"Pending\",\n  \"memberId\": {{s3MemberId}},\n  \"coachId\": {{s3MemberId}},\n  \"daysPerWeek\": 3,\n  \"start\": \"2026-12-09\",\n  \"end\": \"2027-03-09\",\n  \"location\": \"FitLife Aarhus\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Slet member",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": "{{BaseUrlUser}}/user/{{s3MemberId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s3MemberToken}}",
+											"type": "string"
+										}
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "json_web_token_0i3b",
+			"secret": true
+		},
+		{
+			"key": "json_web_token_1avz",
+			"secret": true
+		},
+		{
+			"key": "json_web_token_0u86",
+			"secret": true
+		},
+		{
+			"key": "json_web_token_0ctx",
+			"secret": true
+		},
+		{
+			"key": "json_web_token_0nfi",
+			"secret": true
+		},
+		{
+			"key": "json_web_token_0lo0",
+			"secret": true
+		}
+	]
+}
