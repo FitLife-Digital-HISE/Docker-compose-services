@@ -66,6 +66,18 @@ services:
     networks:
       - fit-net
   
+  frontend-container:
+    image: ${DOCKER_USER}/frontend:latest
+    container_name: frontend-container
+    hostname: frontend-container
+    restart: always
+    depends_on:
+      - nginx
+    ports:
+      - "5000:80"
+    networks:
+      - fit-net
+  
   nginx:
     image: nginx:latest
     container_name: fitGateway
