@@ -61,6 +61,8 @@ services:
     image: ${DOCKER_USER}/class-service:latest
     container_name: classservice-container
     hostname: classservice-container
+    volumes:
+      - "${VAULT_CERT_PATH}:/usr/local/share/ca-certificates/vault.crt:ro"
     environment:
       - MongoDb__DatabaseName=ClassDB
       - UserService__BaseUrl=http://userservice-container:8080/api/
