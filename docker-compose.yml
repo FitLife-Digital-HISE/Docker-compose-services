@@ -70,6 +70,7 @@ services:
     image: ${DOCKER_USER}/frontend:latest
     container_name: frontend-container
     hostname: frontend-container
+    platform: linux/amd64
     restart: always
     depends_on:
       - nginx
