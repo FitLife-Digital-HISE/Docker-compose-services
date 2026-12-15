@@ -23,7 +23,7 @@ services:
     container_name: authservice-container
     hostname: authservice-container
     volumes:
-      - ${VAULT_CERT_PATH}:/usr/local/share/ca-certificates/vault.crt:ro
+      - "${VAULT_CERT_PATH}:/usr/local/share/ca-certificates/vault.crt:ro"
     restart: no
     depends_on:
       - userservice-container
