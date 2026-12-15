@@ -2307,6 +2307,89 @@
 							}
 						},
 						{
+							"name": "Opret admin",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.environment.set(\"s1AdminEmail\", \"admin-\" + Date.now() + \"@scenarie.dk\");"
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s1AdminId\", pm.response.json().id);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlUser}}/user",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Scenarie Admin\",\n  \"email\": \"{{s1AdminEmail}}\",\n  \"telephone\": \"12345678\",\n  \"passwordHash\": \"Test1234!\",\n  \"role\": \"Admin\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Login som admin",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Login lykkedes\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s1AdminToken\", pm.response.json().token);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlAuth}}/auth/login",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"{{s1AdminEmail}}\",\n  \"password\": \"Test1234!\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
 							"name": "Login som member",
 							"event": [
 								{
@@ -2521,7 +2604,7 @@
 									"bearer": [
 										{
 											"key": "token",
-											"value": "{{s1MemberToken}}",
+											"value": "{{s1AdminToken}}",
 											"type": "string"
 										}
 									]
@@ -2550,7 +2633,7 @@
 									"bearer": [
 										{
 											"key": "token",
-											"value": "{{s1CoachToken}}",
+											"value": "{{s1AdminToken}}",
 											"type": "string"
 										}
 									]
@@ -2589,6 +2672,35 @@
 										{
 											"key": "token",
 											"value": "{{s1CoachToken}}",
+											"type": "string"
+										}
+									]
+								}
+							}
+						},
+						{
+							"name": "Slet admin",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": "{{BaseUrlUser}}/user/{{s1AdminId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s1AdminToken}}",
 											"type": "string"
 										}
 									]
@@ -2638,6 +2750,89 @@
 								"body": {
 									"mode": "raw",
 									"raw": "{\n  \"name\": \"Scenarie Member\",\n  \"email\": \"{{s2MemberEmail}}\",\n  \"telephone\": \"12345678\",\n  \"passwordHash\": \"Test1234!\",\n  \"role\": \"Member\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Opret admin",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.environment.set(\"s2AdminEmail\", \"admin-\" + Date.now() + \"@scenarie.dk\");"
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s2AdminId\", pm.response.json().id);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlUser}}/user",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Scenarie Admin\",\n  \"email\": \"{{s2AdminEmail}}\",\n  \"telephone\": \"12345678\",\n  \"passwordHash\": \"Test1234!\",\n  \"role\": \"Admin\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Login som admin",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Login lykkedes\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s2AdminToken\", pm.response.json().token);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlAuth}}/auth/login",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"{{s2AdminEmail}}\",\n  \"password\": \"Test1234!\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2749,7 +2944,36 @@
 									"bearer": [
 										{
 											"key": "token",
-											"value": "{{s2MemberToken}}",
+											"value": "{{s2AdminToken}}",
+											"type": "string"
+										}
+									]
+								}
+							}
+						},
+						{
+							"name": "Slet admin",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": "{{BaseUrlUser}}/user/{{s2AdminId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s2AdminToken}}",
 											"type": "string"
 										}
 									]
@@ -2799,6 +3023,89 @@
 								"body": {
 									"mode": "raw",
 									"raw": "{\n  \"name\": \"Scenarie Member\",\n  \"email\": \"{{s3MemberEmail}}\",\n  \"telephone\": \"12345678\",\n  \"passwordHash\": \"Test1234!\",\n  \"role\": \"Member\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Opret admin",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.environment.set(\"s3AdminEmail\", \"admin-\" + Date.now() + \"@scenarie.dk\");"
+										]
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 200\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s3AdminId\", pm.response.json().id);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlUser}}/user",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Scenarie Admin\",\n  \"email\": \"{{s3AdminEmail}}\",\n  \"telephone\": \"12345678\",\n  \"passwordHash\": \"Test1234!\",\n  \"role\": \"Admin\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Login som admin",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Login lykkedes\", () => pm.response.to.have.status(200));",
+											"pm.environment.set(\"s3AdminToken\", pm.response.json().token);"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"url": "{{BaseUrlAuth}}/auth/login",
+								"auth": {
+									"type": "noauth"
+								},
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"email\": \"{{s3AdminEmail}}\",\n  \"password\": \"Test1234!\"\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -2910,7 +3217,36 @@
 									"bearer": [
 										{
 											"key": "token",
-											"value": "{{s3MemberToken}}",
+											"value": "{{s3AdminToken}}",
+											"type": "string"
+										}
+									]
+								}
+							}
+						},
+						{
+							"name": "Slet admin",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"type": "text/javascript",
+										"exec": [
+											"pm.test(\"Status er 204\", () => pm.response.to.have.status(204));"
+										]
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": "{{BaseUrlUser}}/user/{{s3AdminId}}",
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{s3AdminToken}}",
 											"type": "string"
 										}
 									]
