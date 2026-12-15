@@ -1,0 +1,119 @@
+{
+	"id": "c2c84fdd-a03d-42c1-bf84-41491480a6b2",
+	"name": "FitLife-production-env",
+	"values": [
+		{
+			"key": "PublicIp",
+			"value": "http://indsaet-publicIp",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "BaseUrlUser",
+			"value": "{{PublicIp}}/user/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "BaseUrlTraining",
+			"value": "{{PublicIp}}/training/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "BaseUrlAuth",
+			"value": "{{PublicIp}}/auth/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "BaseUrlClass",
+			"value": "{{PublicIp}}/class/api",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "memberId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "coachId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "PersonalTrainingId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "trainingSessionId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "trainingData",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "classId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "classBookingId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "memberEmail",
+			"value": "member@test.dk",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "memberPassword",
+			"value": "Test1234!",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "JWT",
+			"type": "default",
+			"enabled": true,
+			"secret": true,
+			"value": ""
+		},
+		{
+			"key": "AdminEmail",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "AdminPassword",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "AdminId",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"color": 180,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-12-14T19:54:15.128Z",
+	"_postman_exported_using": "Postman/12.41.0"
+}
